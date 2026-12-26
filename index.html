@@ -1,30 +1,34 @@
 <!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>老黃魚｜數學動畫教學</title><style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:#eaf7ff;color:#163b55}header{padding:40px 24px;background:#bae6fd;text-align:center}h1{margin:0}main{max-width:1000px;margin:auto;padding:24px;display:grid;gap:24px}article{background:white;border:1px solid #c8e5f5;border-radius:16px;padding:20px}video{width:100%;background:#111;border-radius:8px}p{line-height:1.7}footer{text-align:center;padding:24px}nav{text-align:center;padding:16px;background:#dff3ff}nav a{display:inline-block;margin:6px;padding:10px 16px;background:white;border-radius:10px;color:#075985}section{display:grid;gap:20px}section>h2{margin:0;color:#075985}video{aspect-ratio:16/9} @media(min-width:760px){section{grid-template-columns:repeat(2,minmax(0,1fr))}section>h2,section>p{grid-column:1/-1}} 
-/* math-player-size-v1 */
-.math-size-toolbar{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;padding:12px 20px;background:#eaf7ff}
-.math-size-toolbar button,.math-player-open,.math-player-back{font:inherit;color:#075985;background:#fff;border:1px solid #7db8d7;border-radius:9px;padding:9px 14px;cursor:pointer;text-decoration:none}
+/* math-player-nav-v2 */
+.math-navigation{position:sticky;top:0;z-index:100;background:#eaf7ff;box-shadow:0 2px 7px #163b5526}
+.math-navigation nav{padding:8px 12px;background:#dff3ff;display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+.math-navigation nav a{margin:0;padding:8px 13px;text-decoration:none}
+.math-size-toolbar{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;padding:8px 12px;background:#eaf7ff}
+.math-size-toolbar button,.math-player-open{font:inherit;color:#075985;background:#fff;border:1px solid #7db8d7;border-radius:9px;padding:8px 13px;cursor:pointer}
 .math-size-toolbar button[aria-pressed="true"]{background:#075985;color:#fff;border-color:#075985}
-.math-size-toolbar button:focus-visible,.math-player-open:focus-visible,.math-player-back:focus-visible{outline:3px solid #ea9b20;outline-offset:3px}
+.math-size-toolbar button:focus-visible,.math-player-open:focus-visible,.math-navigation a:focus-visible{outline:3px solid #ea9b20;outline-offset:3px}
 .math-player-open{display:inline-block;margin-top:12px}
+.math-size-toolbar [hidden],main section[hidden],main article[hidden]{display:none!important}
 body.math-large main{max-width:860px;width:100%}
 body.math-large main section{grid-template-columns:minmax(0,1fr)}
-body.math-large main section article{grid-column:1/-1}
-body.math-focus main{max-width:1440px;width:100%;padding:16px}
-body.math-focus main section{display:block}
-body.math-focus main section[hidden],body.math-focus main section>*[hidden],body.math-focus .math-size-toolbar[hidden],body.math-focus nav[hidden]{display:none!important}
+body.math-large main article{grid-column:1/-1}
+body.math-focus main{max-width:860px;width:100%;padding:16px}
+body.math-focus.math-large main{max-width:1440px}
+body.math-focus main section:not([hidden]){display:block}
 body.math-focus main article{padding:12px}
-body.math-focus main video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;max-height:78vh}
+body.math-focus main video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;max-height:75vh}
 body.math-focus .math-player-open{display:none}
-.math-player-back{display:inline-block;margin:12px 0}
-@media(max-width:759px){body.math-large main,body.math-focus main{padding:10px}body.math-large article,body.math-focus article{padding:10px}.math-size-toolbar{padding:10px}.math-player-open{display:block;text-align:center}}
+@media(max-width:759px){.math-navigation nav a{font-size:14px;padding:7px 10px}.math-size-toolbar button{font-size:14px;padding:8px 10px}body.math-large main,body.math-focus main{padding:10px}body.math-large article,body.math-focus article{padding:10px}.math-player-open{display:block;width:100%;text-align:center}}
 
-</style><header><p>老黃魚 · 國中八年級數學</p><h1>數學動畫教學</h1><p>跟著圖形與旁白，一步一步理解數學。</p></header><nav><a href="#v6">上學期 V6（3 部）</a><a href="#v7">下學期 V7（6 部）</a><a href="#v8">第三次段考 V8（6 部）</a></nav>
+</style><header><p>老黃魚 · 國中八年級數學</p><h1>數學動畫教學</h1><p>跟著圖形與旁白，一步一步理解數學。</p></header><div class="math-navigation"><nav><a href="#v6">上學期 V6（3 部）</a><a href="#v7">下學期 V7（6 部）</a><a href="#v8">第三次段考 V8（6 部）</a></nav>
 
-<!-- math-player-size-v1 -->
+<!-- math-player-nav-v2 -->
 <div class="math-size-toolbar" aria-label="影片顯示大小" hidden style="display:none">
   <button type="button" data-math-size="normal" aria-pressed="true">一般畫面</button>
   <button type="button" data-math-size="large" aria-pressed="false">放大畫面</button>
+  <button type="button" data-math-return hidden>返回全部課程</button>
 </div>
-<main><section id="v6"><h2>八年級上學期｜V6</h2>
+</div><main><section id="v6"><h2>八年級上學期｜V6</h2>
 <article><h2>01｜和的平方公式幾何證明</h2><p>彩色面積圖解、平方公式推導與驗算。</p><video controls playsinline preload="metadata" src="videos/01.mp4"></video></article>
 <article><h2>02｜多項式除法與缺項補零</h2><p>逐步演算多項式除法，理解缺項補零。</p><video controls playsinline preload="metadata" src="videos/02.mp4"></video></article>
 <article><h2>03｜平方根估算與最簡根式</h2><p>利用數線估算平方根，練習根式化簡。</p><video controls playsinline preload="metadata" src="videos/03.mp4"></video></article>
@@ -43,58 +47,99 @@ body.math-focus .math-player-open{display:none}
 
 (function(){
   "use strict";
+  const navigation = document.querySelector(".math-navigation");
   const toolbar = document.querySelector(".math-size-toolbar");
   const main = document.querySelector("main");
-  if(!toolbar || !main) return;
-  const videos = Array.from(main.querySelectorAll("article video"));
-  const entries = videos.map(video => ({
-    video: video,
-    article: video.closest("article"),
+  if(!navigation || !toolbar || !main) return;
+  const sections = Array.from(main.querySelectorAll("section"));
+  const entries = Array.from(main.querySelectorAll("article video")).map(video => ({
+    video, article: video.closest("article"),
+    section: video.closest("section"),
     key: (video.getAttribute("src") || "").replace(/^videos\//,"").replace(/\.mp4$/,"")
   }));
-  const params = new URLSearchParams(location.search);
-  const selected = entries.find(entry => entry.key && entry.key === params.get("play"));
-  const buttons = Array.from(toolbar.querySelectorAll("button[data-math-size]"));
-  const setSize = (large) => {
+  const sizeButtons = Array.from(toolbar.querySelectorAll("[data-math-size]"));
+  const back = toolbar.querySelector("[data-math-return]");
+  let focused = null;
+  let listLarge = false;
+  const applySize = large => {
     document.body.classList.toggle("math-large",large);
-    buttons.forEach(button => button.setAttribute("aria-pressed",
+    sizeButtons.forEach(button => button.setAttribute("aria-pressed",
       String((button.dataset.mathSize === "large") === large)));
   };
-  if(selected){
-    document.body.classList.add("math-focus");
-    document.title = (selected.article.querySelector("h2,h3")?.textContent || "數學動畫教學") + "｜大畫面";
-    toolbar.hidden = true;
-    const nav = document.querySelector("nav");
-    if(nav) nav.hidden = true;
-    for(const section of main.querySelectorAll("section")){
-      section.hidden = !section.contains(selected.article);
-      if(!section.hidden){
-        for(const child of section.children) child.hidden = child !== selected.article;
-      }
+  function scrollToElement(element){
+    if(!element) return;
+    requestAnimationFrame(() => {
+      const y = window.scrollY+element.getBoundingClientRect().top-navigation.getBoundingClientRect().height-12;
+      window.scrollTo({top:Math.max(0,y),behavior:"auto"});
+    });
+  }
+  function clearPlayQuery(hash){
+    try{
+      const url = new URL(location.href);
+      url.searchParams.delete("play");
+      if(hash !== undefined) url.hash = hash;
+      // No new tab and no parent navigation; works within the embedded page.
+      history.replaceState(null,"",url.href);
+    }catch(error){ /* The display still works if iframe history is restricted. */ }
+  }
+  function showAll(section){
+    if(focused) focused.video.pause();
+    focused = null;
+    document.body.classList.remove("math-focus");
+    for(const item of entries) item.article.hidden = false;
+    for(const item of sections) item.hidden = false;
+    back.hidden = true;
+    applySize(listLarge);
+    clearPlayQuery(section ? section.id : "");
+    if(section) scrollToElement(section);
+    else window.scrollTo({top:0,behavior:"auto"});
+  }
+  function focus(item){
+    if(!item || !item.section) return;
+    for(const entry of entries){
+      if(entry !== item) entry.video.pause();
+      entry.article.hidden = entry !== item;
     }
-    const back = document.createElement("a");
-    back.className = "math-player-back";
-    back.href = location.pathname;
-    back.textContent = "返回全部課程";
-    selected.article.prepend(back);
-    return;
+    for(const section of sections) section.hidden = section !== item.section;
+    focused = item;
+    document.body.classList.add("math-focus");
+    back.hidden = false;
+    applySize(true);
+    scrollToElement(item.article);
   }
   toolbar.hidden = false;
   toolbar.style.removeProperty("display");
-  buttons.forEach(button => button.addEventListener("click", () => setSize(button.dataset.mathSize === "large")));
+  for(const button of sizeButtons){
+    button.addEventListener("click",() => {
+      const large = button.dataset.mathSize === "large";
+      if(!focused) listLarge = large;
+      applySize(large);
+      if(focused) scrollToElement(focused.article);
+    });
+  }
+  back.addEventListener("click",() => showAll(null));
+  for(const link of navigation.querySelectorAll("nav a[href^='#']")){
+    link.addEventListener("click",event => {
+      const section = document.getElementById(link.getAttribute("href").slice(1));
+      if(!section) return;
+      event.preventDefault();
+      showAll(section);
+    });
+  }
   for(const item of entries){
     if(!item.key) continue;
-    const link = document.createElement("a");
-    link.className = "math-player-open";
-    link.textContent = "獨立大畫面播放";
-    const url = new URL(location.href);
-    url.search = "";
-    url.hash = "";
-    url.searchParams.set("play",item.key);
-    link.href = url.href;
-    link.target = "_blank";
-    link.rel = "noopener";
-    item.article.append(link);
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "math-player-open";
+    button.textContent = "單部放大播放";
+    button.addEventListener("click",() => focus(item));
+    item.article.append(button);
+  }
+  // Existing old standalone bookmarks still load; all controls remain available.
+  const oldKey = new URLSearchParams(location.search).get("play");
+  if(oldKey){
+    const item = entries.find(entry => entry.key === oldKey);
+    if(item) focus(item);
   }
 })();
 
